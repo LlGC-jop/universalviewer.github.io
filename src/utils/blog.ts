@@ -11,7 +11,7 @@ export async function getLocalisedBlogPosts(locale: Locale) {
   return localisedPosts;
 }
 
-async function getAllBlogPosts() {
+export async function getAllBlogPosts() {
   const posts = (await getCollection("blog")).sort(
     (a, b) => b.data.date.getTime() - a.data.date.getTime()
   );
@@ -19,6 +19,7 @@ async function getAllBlogPosts() {
   return posts;
 }
 
+// groups blog posts by their filename i.e. the path after their locale dir name
 function groupBlogPosts(posts: CollectionEntry<"blog">[]) {
   const grouped = Object.groupBy(posts, (post) =>
     post.id.split("/").slice(1).join("/")
@@ -27,6 +28,9 @@ function groupBlogPosts(posts: CollectionEntry<"blog">[]) {
   return grouped;
 }
 
+// to be run after grouping
+// goes through all posts and gets the one where its id start with the locale
+// if not found, tries for an en one (assuming en is the default)
 function localiseBlogPosts(locale: Locale, posts: Partial<Record<string, CollectionEntry<"blog">[]>>) {
   const localisedPosts = Object.values(posts)
     .map((groupedPosts) => {
@@ -44,25 +48,6 @@ function localiseBlogPosts(locale: Locale, posts: Partial<Record<string, Collect
 
   return localisedPosts;
 }
-
-// export function mapBlogPosts(posts: Array<CollectionEntry<'blog'>>) {
-//   return posts.map((post: CollectionEntry<'blog'>) => {
-//     const d = new Date(post.data.date);
-//     const year = d.getFullYear().toString();
-//     const month = String(d.getMonth() + 1).padStart(2, '0');
-//     const day = String(d.getDate()).padStart(2, '0');
-
-//     return {
-//       params: {
-//         year,
-//         month,
-//         day,
-//         id: post.id,
-//       },
-//       props: { post },
-//     };
-//   });
-// }
 
 export function getPostLocale(id: string) {
   return id.split("/")[0];
