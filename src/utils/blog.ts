@@ -45,24 +45,24 @@ function localiseBlogPosts(locale: Locale, posts: Partial<Record<string, Collect
   return localisedPosts;
 }
 
-export function mapBlogPosts(posts: Array<CollectionEntry<'blog'>>) {
-  return posts.map((post: CollectionEntry<'blog'>) => {
-    const d = new Date(post.data.date);
-    const year = d.getFullYear().toString();
-    const month = String(d.getMonth() + 1).padStart(2, '0');
-    const day = String(d.getDate()).padStart(2, '0');
+// export function mapBlogPosts(posts: Array<CollectionEntry<'blog'>>) {
+//   return posts.map((post: CollectionEntry<'blog'>) => {
+//     const d = new Date(post.data.date);
+//     const year = d.getFullYear().toString();
+//     const month = String(d.getMonth() + 1).padStart(2, '0');
+//     const day = String(d.getDate()).padStart(2, '0');
 
-    return {
-      params: {
-        year,
-        month,
-        day,
-        id: post.id,
-      },
-      props: { post },
-    };
-  });
-}
+//     return {
+//       params: {
+//         year,
+//         month,
+//         day,
+//         id: post.id,
+//       },
+//       props: { post },
+//     };
+//   });
+// }
 
 export function getPostLocale(id: string) {
   return id.split("/")[0];

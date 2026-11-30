@@ -1,47 +1,31 @@
 ---
-import BaseLayout from "@layouts/BaseLayout.astro";
-import type { CollectionEntry } from "astro:content";
-import { getBlogPosts } from "@utils/blog";
-import { siteConfig } from "@config/site";
 import BlogPostItem from "@components/BlogPostItem.astro";
+import { siteConfig } from "@config/site";
 import type { Lang } from "@i18n/ui";
 import { useTranslations } from "@i18n/utils";
+import BaseLayout from "@layouts/BaseLayout.astro";
+import { getLocalisedBlogPosts } from "@utils/blog";
+import type { GetStaticPathsOptions } from "astro";
+import type { CollectionEntry } from "astro:content";
 
 const locale = Astro.currentLocale as Lang;
 const t = useTranslations(locale);
 
-// paginate:any is just to stop TS error which isn't a real error in Astro
-// export async function getStaticPaths({ paginate }: { paginate: any }) {
-//   const posts = await getBlogPosts({ sort: true });
-//   return paginate(posts, { pageSize: siteConfig.blog.postsPerPage });
-// }
-
-/**
- * todo
- * loop over locales
- * for each get localised posts
- * do the maths to work out how many pages
- * loop over the pages as currently and create a path
- * remember to make the en path undefined if the current locale, l, in the loop is the default one
- */
-
-const locales = ["en", "cy", "fr", "se", "pl", "de"];
-export async function getStaticPaths() {
+export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
   const paths = [];
+  for (const l of siteConfig.locales) {
+    const localisedPosts = await getLocalisedBlogPosts(l);
 
-  for (const locale of locales) {
-    const posts = await getBlogPosts(locale);
+    if (!localisedPosts.length) continue;
 
-    const pageCount = Math.ceil(posts.length / siteConfig.blog.postsPerPage);
-
-    for (let page = 1; page <= pageCount; page++) {
-      paths.push({
+    paths.push(
+      ...paginate(localisedPosts, {
         params: {
-          locale,
-          page: page.toString(),
+          locale: l === siteConfig.defaultLocale ? undefined : l,
         },
-      });
-    }
+        pageSize: siteConfig.blog.postsPerPage,
+      })
+    );
   }
 
   return paths;

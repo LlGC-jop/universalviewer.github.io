@@ -2,7 +2,7 @@ export const siteConfig = {
   locales: ["en", "cy"],
   defaultLocale: "en",
   blog: {
-    postsPerPage: 5,
+    postsPerPage: 2,
   },
 } as const;
 
