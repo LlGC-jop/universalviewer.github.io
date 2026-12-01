@@ -1,9 +1,18 @@
 ---
-import { i18nGetStaticPaths } from "@i18n/ui";
+import type { Lang } from "@i18n/utils";
+import { i18nGetStaticPaths } from "@i18n/utils";
+import { siteConfig } from "~/src/config/site";
+import { useTranslations } from "~/src/i18n/utils";
 
 export const getStaticPaths = i18nGetStaticPaths;
 
-const locale = Astro.currentLocale ?? "en";
+const locale = (Astro.currentLocale ?? siteConfig.defaultLocale) as Lang;
+
+const t = useTranslations(locale);
 ---
 
 <h1>Index {locale}</h1>
+
+{t.site.main}
+
+{t.nav.blog}

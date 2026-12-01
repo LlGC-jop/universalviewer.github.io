@@ -3,7 +3,7 @@ import { Debug } from "astro:components";
 import type { CollectionEntry } from "astro:content";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import { Image } from "astro:assets";
-import type { Lang } from "@i18n/ui";
+import type { Lang } from "@i18n/utils";
 import { getLocaleISOString } from "@i18n/utils";
 import { getPostSlug } from "../utils/blog";
 
@@ -24,10 +24,8 @@ function postUrl(post: CollectionEntry<"blog">) {
   );
 }
 
-const localeISOString = getLocaleISOString(locale);
-
 const date = new Date(post.data.date);
-const formattedDate = date.toLocaleDateString(localeISOString, {
+const formattedDate = date.toLocaleDateString(getLocaleISOString(locale), {
   year: "numeric",
   month: "long",
   day: "numeric",

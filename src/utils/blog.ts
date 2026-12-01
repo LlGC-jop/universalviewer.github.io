@@ -1,6 +1,6 @@
 import type { Locale } from '@config/site';
 import { siteConfig } from '@config/site';
-import type { Lang } from "@i18n/ui";
+import type { Lang } from "@i18n/utils";
 import { getCollection, type CollectionEntry, type DataEntryMap } from 'astro:content';
 
 export async function getLocalisedBlogPosts(locale: Locale) {

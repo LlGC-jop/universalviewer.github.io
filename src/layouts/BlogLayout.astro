@@ -1,7 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import { getRelativeLocaleUrl } from "astro:i18n";
-import type { Lang } from "@i18n/ui";
+import type { Lang } from "@i18n/utils";
 import { useTranslations, getLocaleISOString } from "@i18n/utils";
 import { getPostSlug } from "../utils/blog";
 
@@ -18,9 +18,7 @@ const { post, prev, next } = Astro.props;
 
 const { title, date, author } = post.data;
 
-const localeISOString = getLocaleISOString(locale);
-
-const formattedDate = date.toLocaleDateString(localeISOString, {
+const formattedDate = date.toLocaleDateString(getLocaleISOString(locale), {
   year: "numeric",
   month: "long",
   day: "numeric",
