@@ -1,16 +1,17 @@
 ---
 import type { Lang } from "@i18n/ui";
-import { useTranslations } from "@i18n/utils";
+import { getLocaleISOString, useTranslations } from "@i18n/utils";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import SVGs from "../components/SVGs.astro";
 import "../styles/global.scss";
+import { siteConfig } from "../config/site";
 
-const locale = Astro.currentLocale as Lang;
+const locale = (Astro.currentLocale ?? siteConfig.defaultLocale) as Lang;
 
 const t = useTranslations(locale);
 
-const langAttr = locale == "cy" ? "cy-GB" : "en";
+const langAttr = getLocaleISOString(locale);
 
 interface Props {
   pageTitle?: string;
@@ -53,14 +54,14 @@ const { pageTitle = defaultTitle, mainClass } = Astro.props;
   <body>
     <div class="skip-to-main" id="skip-to-main">
       <a href="#uv_main" class="visually-hidden focusable">
-        {t("general.skip")}
+        {t.general.skip}
       </a>
     </div>
     <SVGs />
     <Header />
     <main
       class:list={["main", mainClass]}
-      aria-label={t("site.main")}
+      aria-label={t.site.main}
       id="uv_main"
     >
       <slot />

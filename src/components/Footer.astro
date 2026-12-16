@@ -1,7 +1,7 @@
 ---
 import { getRelativeLocaleUrl } from "astro:i18n";
 import { useTranslations } from "@i18n/utils";
-import type { Lang } from "@i18n/ui";
+import type { Lang } from "@i18n/utils";
 import Logo from "@components/Logo.astro";
 
 const locale = Astro.currentLocale as Lang;
@@ -10,30 +10,30 @@ const t = useTranslations(locale);
 const homeUrl = getRelativeLocaleUrl(locale, "");
 
 const footerNavCol1 = [
-  { slug: "demo", key: "nav.demo" },
-  { slug: "docs", key: "nav.documentation" },
-  { slug: "community", key: "nav.community" },
-  { slug: "blog", key: "nav.blog" },
-  { slug: "events", key: "nav.events" },
+  { slug: "demo", key: t.nav.demo },
+  { slug: "docs", key: t.nav.documentation },
+  { slug: "community", key: t.nav.community },
+  { slug: "blog", key: t.nav.blog },
+  { slug: "events", key: t.nav.events },
 ] as const;
 
 const footerNavCol2 = [
-  { slug: "policy", key: "nav.policies" },
-  { slug: "contact", key: "nav.contact-us" },
-  { slug: "accessibility", key: "nav.accessibility" },
-  { slug: "roadmap", key: "nav.roadmaps-and-strategies" },
+  { slug: "policy", key: t.nav.policies },
+  { slug: "contact", key: t.nav.contactUs },
+  { slug: "accessibility", key: t.nav.accessibility },
+  { slug: "roadmap", key: t.nav.roadmapsAndStrategies },
   //{ slug: "contribution-members", key: "nav.contribution-members" },
 ] as const;
 ---
 
-<footer class="site-footer" aria-label={t("site.footer")}>
+<footer class="site-footer" aria-label={t.site.footer}>
   <div class="container">
     <div class="footer-main">
       <section class="footer-logo-and-contact">
         <Logo type="alt-stacked" name="footer-logo" />
 
         <h2 class="tiny-heading footer-contact-heading">
-          {t("footer.contact")}
+          {t.footer.contact}
         </h2>
         <a href="mailto:universalviewerapp@gmail.com" class="footer-mailto"
           >universalviewerapp@gmail.com</a
@@ -42,7 +42,7 @@ const footerNavCol2 = [
 
       <section class="footer-navigation">
         <nav
-          aria-label={t("nav.footerNavigation")}
+          aria-label={t.nav.footerNavigation}
           class="footer-nav footer-nav-1"
         >
           <ul class="footer-nav-list">
@@ -53,7 +53,7 @@ const footerNavCol2 = [
                     href={getRelativeLocaleUrl(locale, link.slug)}
                     class="footer-nav-link"
                   >
-                    {t(link.key)}
+                    {link.key}
                   </a>
                 </li>
               ))
@@ -69,7 +69,7 @@ const footerNavCol2 = [
                     href={getRelativeLocaleUrl(locale, link.slug)}
                     class="footer-nav-link"
                   >
-                    {t(link.key)}
+                    {link.key}
                   </a>
                 </li>
               ))
@@ -80,7 +80,7 @@ const footerNavCol2 = [
 
       <section class="footer-social">
         <h2 class="tiny-heading footer-social-heading">
-          {t("footer.connect")}
+          {t.footer.connect}
         </h2>
         <ul class="footer-social-list">
           <li class="footer-social-item">
@@ -176,7 +176,7 @@ const footerNavCol2 = [
     </div>
 
     <p class="footer-copyright">
-      <span aria-label={t("footer.copyright")}>&copy;</span> Universal Viewer {
+      <span aria-label={t.footer.copyright}>&copy;</span> Universal Viewer {
         new Date().getFullYear()
       }
     </p>

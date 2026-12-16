@@ -1,16 +1,16 @@
 ---
-title: "Working Together: The UV Community Sprint Experience"
-description: "How do you collaborate on a piece of software with a community of users and developers distributed around the world?"
+title: "cy Working Together: The UV Community Sprint Experience"
+description: "A test blog post taken from an old BL blog"
 date: 2026-02-17
-language: "en"
+language: "cy"
 author: "Universal Viewer Steering Group"
-thumb: "./images/zoom.png"
+thumb: "../images/zoom.png"
 thumbAlt: "A screenshot of a UV community sprint zoom call"
-cover: "./images/zoom.png"
+cover: "../images/zoom.png"
 coverAlt: "A screenshot of a UV community sprint zoom call"
 ---
 
-_How do you collaborate on a piece of software with a community of users and developers distributed around the world? Lanie and Saira from the [British Library's Universal Viewer team](https://blogs.bl.uk/digital-scholarship/2024/05/meet-our-new-universal-viewer-product-team.html) share their recent experience with a 'community sprint'..._
+cy _How do you collaborate on a piece of software with a community of users and developers distributed around the world? Lanie and Saira from the [British Library's Universal Viewer team](https://blogs.bl.uk/digital-scholarship/2024/05/meet-our-new-universal-viewer-product-team.html) share their recent experience with a 'community sprint'..._
 
 Back in July, digital agency Cogapp tested the current version of the [Universal Viewer](https://universalviewer.io/) (UV) against Web Content Accessibility Guidelines (WCAG) [2.2](https://www.w3.org/TR/WCAG22/) and came up with a list of suggestions to enhance compliance.
 
